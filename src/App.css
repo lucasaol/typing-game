@@ -9,6 +9,10 @@
     align-items: center;
 }
 
+.container:focus {
+    outline: none;
+}
+
 .container .valid-keys {
     font-size: 10rem;
     font-weight: bold;

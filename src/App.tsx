@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import './App.css';
 import Word from "./components/Word/Word.tsx";
 import { getRandomWord } from "./helpers/random-word.ts";
@@ -18,6 +18,13 @@ function App() {
     const [typedKeys, setTypedKeys] = useState<string[]>([]);
     const [validKeys, setValidKeys] = useState<string[]>([]);
     const [completedWords, setCompletedWords] = useState<string[]>([]);
+
+    const containerRef = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        if (containerRef) {
+            containerRef?.current?.focus();
+        }
+    }, []);
 
     const [word, setWord] = useState<string>(() => getRandomWord());
 
@@ -56,7 +63,7 @@ function App() {
 
   return (
     <>
-        <div className="container" tabIndex={0} onKeyDown={handleKeyDown}>
+        <div className="container" tabIndex={0} onKeyDown={handleKeyDown} ref={containerRef}>
             <div className="valid-keys">
                 <Word word={word} validKeys={validKeys} />
             </div>
