@@ -1,0 +1,47 @@
+
+.container {
+    width: 100%;
+    height: 100vh;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.container .valid-keys {
+    font-size: 10rem;
+    font-weight: bold;
+    min-width: 600px;
+    border-bottom: #FFFFFF solid 2px;
+}
+
+.container .valid-keys .matched {
+    background-color: #FDF8C5;
+    color: #282C34;
+}
+
+.container .valid-keys .remainder {
+    opacity: 0.5;
+}
+
+.container .completed-words {
+    width: max-content;
+    height: 100vh;
+    overflow-y: scroll;
+    position: fixed;
+    top: 0;
+    right: 0;
+    text-align: left;
+    padding: 20px 40px;
+    font-size: 1.8rem;
+    line-height: 2.5rem;
+    opacity: 0.5;
+}
+
+.container .typed-keys {
+    margin-top: 20px;
+    font-size: 1.5rem;
+    width: 600px;
+    overflow: hidden;
+}
