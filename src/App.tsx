@@ -16,15 +16,17 @@ function App() {
 
     const [typedKeys, setTypedKeys] = useState<string[]>([]);
     const [validKeys, setValidKeys] = useState<string[]>([]);
-    const [word, setWord] = useState<string>('');
+    const [completedWords, setCompletedWords] = useState<string[]>([]);
 
-    useEffect(() => {
-        setWord(getRandomWord());
-    }, []);
+    const [word, setWord] = useState<string>(() => getRandomWord());
 
     const handleKeyDown = (e: React.KeyboardEvent)=> {
         e.preventDefault();
-        const { key } = e;
+        const key = e.key.toLowerCase();
+        if (!/^[a-z]$/.test(key)) {
+            return;
+        }
+
         setTypedKeys(() => [...typedKeys, key].slice(MAX_TYPED_KEYS * -1));
 
         if (isValidKey(key, word)) {
@@ -33,6 +35,19 @@ function App() {
                 const isNextChar = isValidLength && word[prev.length] === key;
                 return (isNextChar) ? [...prev, key] : prev;
             });
+
+            const nextValidKeys = [...validKeys, key];
+            const wordFromValidKeys = nextValidKeys.join('').toLowerCase();
+            if (word === wordFromValidKeys) {
+                let newWord: string;
+                do {
+                    newWord = getRandomWord();
+                } while (completedWords.includes(newWord));
+
+                setWord(newWord);
+                setValidKeys([]);
+                setCompletedWords(prev => [...prev, wordFromValidKeys]);
+            }
         }
     }
 
@@ -47,9 +62,9 @@ function App() {
 
             <div className="completed-words">
                 <ol>
-                    <li>lucas</li>
-                    <li>lucas</li>
-                    <li>lucas</li>
+                    {completedWords.map((word, i) => (
+                        <li key={i}>{word}</li>
+                    ))}
                 </ol>
             </div>
         </div>
