@@ -1,0 +1,9 @@
+
+.container .valid-keys .matched {
+    background-color: #FDF8C5;
+    color: #282C34;
+}
+
+.container .valid-keys .remainder {
+    opacity: 0.5;
+}

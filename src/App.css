@@ -1,6 +1,6 @@
 
 .container {
-    width: 100%;
+    width: 100vw;
     height: 100vh;
     text-align: center;
     display: flex;
@@ -14,15 +14,6 @@
     font-weight: bold;
     min-width: 600px;
     border-bottom: #FFFFFF solid 2px;
-}
-
-.container .valid-keys .matched {
-    background-color: #FDF8C5;
-    color: #282C34;
-}
-
-.container .valid-keys .remainder {
-    opacity: 0.5;
 }
 
 .container .completed-words {
