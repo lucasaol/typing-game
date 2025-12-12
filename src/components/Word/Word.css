@@ -1,9 +1,36 @@
 
 .container .valid-keys .matched {
-    background-color: #FDF8C5;
+    background-color: #4D76CD;
     color: #282C34;
 }
 
 .container .valid-keys .remainder {
     opacity: 0.5;
+}
+
+.container .valid-keys .matched.completed {
+    position: relative;
+    top: 0;
+    left: 0;
+    opacity: 1;
+    animation: moveDown 750ms ease-in;
+}
+
+@keyframes moveDown {
+    0% {
+        top: 0;
+        opacity: 1;
+    }
+
+    20% {
+        top: -5rem;
+        background-color: #26947C;
+        transform: scale(1.2);
+    }
+
+    100% {
+        top: 25rem;
+        transform: scale(0.7);
+        opacity: 0;
+    }
 }

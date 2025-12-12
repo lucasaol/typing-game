@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import './App.css';
-import { getRandomWord } from "./helpers/random-word.ts";
 import Word from "./components/Word/Word.tsx";
+import { getRandomWord } from "./helpers/random-word.ts";
 
 const MAX_TYPED_KEYS = 30;
+const WORD_ANIMATION_INTERVAL = 750;
 
 const isValidKey = (key: string, word: string) => {
     if (!word) {
@@ -39,14 +40,16 @@ function App() {
             const nextValidKeys = [...validKeys, key];
             const wordFromValidKeys = nextValidKeys.join('').toLowerCase();
             if (word === wordFromValidKeys) {
-                let newWord: string;
-                do {
-                    newWord = getRandomWord();
-                } while (completedWords.includes(newWord));
+                setTimeout(() => {
+                    let newWord: string;
+                    do {
+                        newWord = getRandomWord();
+                    } while (completedWords.includes(newWord));
 
-                setWord(newWord);
-                setValidKeys([]);
-                setCompletedWords(prev => [...prev, wordFromValidKeys]);
+                    setWord(newWord);
+                    setValidKeys([]);
+                    setCompletedWords(prev => [...prev, wordFromValidKeys]);
+                }, WORD_ANIMATION_INTERVAL);
             }
         }
     }
