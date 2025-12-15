@@ -1,11 +1,11 @@
 import './Word.css';
 
-type WordParams = {
+type WordProps = {
     word: string;
     validKeys: string[];
 }
-const Word = (params: WordParams) => {
-    const { word, validKeys } = params;
+const Word = (props: WordProps) => {
+    const { word, validKeys } = props;
     if (!word) {
         return null;
     }
