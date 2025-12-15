@@ -1,7 +1,10 @@
 .container .finished {
+    width: 600px;
+    position: absolute;
     padding: 60px;
     border: dashed 1px #E1E1E1;
     margin: 20px 0;
+    background-color: #000;
 }
 .container .finished h2 {
     color: #4D76CD;
