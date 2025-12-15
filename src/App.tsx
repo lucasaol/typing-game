@@ -4,10 +4,8 @@ import Word from "./components/Word/Word.tsx";
 import { getRandomWord } from "./helpers/random-word.ts";
 import Timer from "./components/Timer/Timer.tsx";
 import Finished from "./components/Finished/Finished.tsx";
-
-const MAX_TYPED_KEYS = 30;
-const WORD_ANIMATION_INTERVAL = 750;
-const TIMER_DURATION_SECONDS = 60;
+import { MAX_TYPED_KEYS, WORD_ANIMATION_INTERVAL, TIMER_DURATION_SECONDS } from './helpers/configs.ts';
+import CompletedWords from "./components/CompletedWords/CompletedWords.tsx";
 
 const isValidKey = (key: string, word: string) => {
     if (!word) {
@@ -99,14 +97,7 @@ function App() {
 
             <div className="typed-keys">{typedKeys ? typedKeys.join(' ') : null}</div>
 
-            <div className="completed-words">
-                <ol>
-                    {completedWords.map((word, i) => (
-                        <li key={i}>{word}</li>
-                    ))}
-                </ol>
-            </div>
-
+            <CompletedWords data={completedWords} />
             <Finished isFinished={finished} completedWords={completedWords} onRestart={onRestart} />
         </div>
     </>
