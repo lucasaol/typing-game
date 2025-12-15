@@ -84,6 +84,10 @@ function App() {
         setWord(getRandomWord());
         setTimerRunning(false);
         setFinished(false);
+
+        if (containerRef) {
+            containerRef?.current?.focus();
+        }
     }
 
   return (
